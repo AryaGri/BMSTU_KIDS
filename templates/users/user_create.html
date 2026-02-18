@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Создать пользователя - BMSTU KIDS{% endblock %}
+
+{% block content %}
+<h1>Создать преподавателя или администратора</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Создать</button>
+</form>
+<p><a href="{% url 'user_list' %}">Назад к списку</a></p>
+{% endblock %}

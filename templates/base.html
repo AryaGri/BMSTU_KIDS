@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}BMSTU KIDS{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        {% if user.is_authenticated %}
+            <span>{{ user.username }} ({{ user.get_display_role }})</span>
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+            </form>
+            {% if user.is_staff %}
+                <a href="{% url 'admin:index' %}">Админ-панель</a>
+            {% endif %}
+            {% if user.is_superuser or user.role == 'admin' %}
+                <a href="{% url 'user_list' %}">Пользователи</a>
+            {% endif %}
+        {% else %}
+            <a href="{% url 'login' %}">Войти</a>
+            <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
