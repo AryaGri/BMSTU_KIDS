@@ -129,9 +129,12 @@ LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
 LOGIN_URL = 'login'
 
+# Ссылка сброса пароля действует 7 дней
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24 * 7
+
 # Email (для восстановления пароля)
 # В разработке письма сохраняются в папку emails/ (откройте файл .eml)
-EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
+EMAIL_BACKEND = 'config.email_backend.EmailBackend'
 EMAIL_FILE_PATH = BASE_DIR / 'emails'
 DEFAULT_FROM_EMAIL = 'noreply@bmstu-kids.local'
 # Для продакшена настройте SMTP, например:

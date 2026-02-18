@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}BMSTU KIDS{% endblock %}</title>
+    <style>
+        .password-toggle { font-size: 0.85em; cursor: pointer; color: #0066cc; margin-left: 8px; }
+        .password-toggle:hover { text-decoration: underline; }
+        .password-wrapper { display: inline-flex; align-items: center; flex-wrap: wrap; }
+    </style>
 </head>
 <body>
     <nav>
@@ -13,7 +18,6 @@
                 <button type="submit">Выйти</button>
             </form>
             {% if user.is_staff %}
-                <a href="{% url 'admin:index' %}">Админ-панель</a>
                 <a href="{% url 'user_list' %}">Пользователи</a>
                 <a href="{% url 'user_create' %}">Создать пользователя</a>
             {% endif %}
@@ -25,5 +29,36 @@
     <main>
         {% block content %}{% endblock %}
     </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('input[type="password"]').forEach(function(input) {
+                var wrapper = document.createElement('span');
+                wrapper.className = 'password-wrapper';
+                input.parentNode.insertBefore(wrapper, input);
+                wrapper.appendChild(input);
+                var toggle = document.createElement('span');
+                toggle.className = 'password-toggle';
+                toggle.textContent = 'Показать';
+                toggle.setAttribute('role', 'button');
+                toggle.setAttribute('tabindex', '0');
+                wrapper.appendChild(toggle);
+                toggle.addEventListener('click', function() {
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        toggle.textContent = 'Скрыть';
+                    } else {
+                        input.type = 'password';
+                        toggle.textContent = 'Показать';
+                    }
+                });
+                toggle.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggle.click();
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
