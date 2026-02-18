@@ -14,9 +14,8 @@
             </form>
             {% if user.is_staff %}
                 <a href="{% url 'admin:index' %}">Админ-панель</a>
-            {% endif %}
-            {% if user.is_superuser or user.role == 'admin' %}
                 <a href="{% url 'user_list' %}">Пользователи</a>
+                <a href="{% url 'user_create' %}">Создать пользователя</a>
             {% endif %}
         {% else %}
             <a href="{% url 'login' %}">Войти</a>

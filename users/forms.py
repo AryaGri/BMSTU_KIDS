@@ -40,3 +40,19 @@ class AdminUserCreationForm(UserCreationForm):
         if commit:
             user.save()
         return user
+
+
+class UserEditForm(forms.ModelForm):
+    """Форма редактирования пользователя администратором."""
+
+    class Meta:
+        model = User
+        fields = ('username', 'email', 'first_name', 'last_name', 'role', 'is_active', 'is_staff')
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        if user.role == User.Role.ADMIN:
+            user.is_staff = True
+        if commit:
+            user.save()
+        return user

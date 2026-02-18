@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile_user.username }} - BMSTU KIDS{% endblock %}
+
+{% block content %}
+<h1>Карточка пользователя</h1>
+<table>
+    <tr><th>Имя пользователя</th><td>{{ profile_user.username }}</td></tr>
+    <tr><th>Email</th><td>{{ profile_user.email|default:"—" }}</td></tr>
+    <tr><th>Имя</th><td>{{ profile_user.first_name|default:"—" }}</td></tr>
+    <tr><th>Фамилия</th><td>{{ profile_user.last_name|default:"—" }}</td></tr>
+    <tr><th>Роль</th><td>{{ profile_user.get_display_role }}</td></tr>
+    <tr><th>Активен</th><td>{{ profile_user.is_active|yesno:"Да,Нет" }}</td></tr>
+    <tr><th>Дата регистрации</th><td>{{ profile_user.date_joined|date:"d.m.Y H:i" }}</td></tr>
+</table>
+<p><a href="{% url 'user_edit' profile_user.pk %}">Редактировать</a></p>
+<p><a href="{% url 'user_list' %}">Назад к списку</a></p>
+{% endblock %}

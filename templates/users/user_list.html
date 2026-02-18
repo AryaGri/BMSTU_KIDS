@@ -4,7 +4,7 @@
 
 {% block content %}
 <h1>Все пользователи</h1>
-<p><a href="{% url 'user_create' %}">Создать преподавателя или администратора</a></p>
+<p><a href="{% url 'user_create' %}"><strong>Создать преподавателя или администратора</strong></a></p>
 <table>
     <thead>
         <tr>
@@ -17,7 +17,7 @@
     <tbody>
         {% for u in users %}
         <tr>
-            <td>{{ u.username }}</td>
+            <td><a href="{% url 'user_detail' u.pk %}">{{ u.username }}</a></td>
             <td>{{ u.email|default:"—" }}</td>
             <td>{{ u.get_display_role }}</td>
             <td>{{ u.date_joined|date:"d.m.Y H:i" }}</td>
